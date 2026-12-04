@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bharat Supply AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🇮🇳 Bharat<span>Supply AI</span></h2>
+    <p class="menu-title">MAIN MENU</p>
+    <a href="#dashboard">▦ Dashboard</a>
+    <a href="#inventory">▣ Inventory</a>
+    <a href="#prediction">◈ AI Prediction</a>
+    <a href="#weather">☀ Weather Monitoring</a>
+    <a href="#alerts">♧ Alerts</a>
+    <div class="sidebar-bottom">
+        <p>Supply Intelligence System</p>
+        <small>Version 1.0</small>
+    </div>
+</div>
+
+<main class="main">
+    <header class="topbar">
+        <div>
+            <h1>Bharat Supply AI</h1>
+            <p>Smart Supply Chain Intelligence Dashboard</p>
+        </div>
+        <div class="status">
+            <span class="dot"></span> System Online
+        </div>
+    </header>
+
+    <section id="dashboard">
+        <h2>Overview Dashboard</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <p>Total Items</p>
+                <h2 id="totalItems">0</h2>
+                <small>Inventory records</small>
+            </div>
+            <div class="stat-card">
+                <p>Low Stock Items</p>
+                <h2 id="lowStock">0</h2>
+                <small>Require attention</small>
+            </div>
+            <div class="stat-card">
+                <p>Food Supplies</p>
+                <h2 id="foodCount">0</h2>
+                <small>Available units</small>
+            </div>
+            <div class="stat-card">
+                <p>Medicine Supplies</p>
+                <h2 id="medicineCount">0</h2>
+                <small>Available units</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="inventory" class="panel">
+        <div class="section-heading">
+            <div>
+                <h2>Inventory Management</h2>
+                <p>Monitor essential supply availability</p>
+            </div>
+        </div>
+
+        <form id="inventoryForm" class="inventory-form">
+            <input id="itemName" placeholder="Item name" required>
+            <select id="category">
+                <option value="Food">Food</option>
+                <option value="Medicine">Medicine</option>
+                <option value="Water">Water</option>
+                <option value="Other">Other</option>
+            </select>
+            <input id="quantity" type="number" min="0" placeholder="Quantity" required>
+            <input id="minimum" type="number" min="0" placeholder="Minimum stock" required>
+            <button type="submit">+ Add Item</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Minimum Stock</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="prediction" class="panel">
+        <h2>AI Supply Prediction</h2>
+        <p>Estimated stock availability based on current inventory.</p>
+        <button onclick="loadPredictions()">Generate Prediction</button>
+        <div id="predictionResults" class="results">
+            Click Generate Prediction to analyse inventory.
+        </div>
+    </section>
+
+    <section id="weather" class="panel">
+        <h2>Weather Monitoring</h2>
+        <p>Search a location to check its current weather conditions.</p>
+        <div class="search-box">
+            <input id="locationInput" placeholder="Enter city (e.g. Rameswaram)">
+            <button onclick="searchWeather()">Search Weather</button>
+        </div>
+        <button class="secondary-btn" onclick="getMyLocation()">Use My Location</button>
+        <div id="weatherResult" class="weather-card">
+            Weather information will appear here.
+        </div>
+    </section>
+
+    <section id="alerts" class="panel">
+        <h2>Smart Alerts</h2>
+        <p>Important inventory and weather notifications.</p>
+        <button onclick="loadAlerts()">Refresh Alerts</button>
+        <div id="alertList" class="results">
+            No alerts loaded.
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Bharat Supply AI | Smart Supply Chain Intelligence</p>
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
